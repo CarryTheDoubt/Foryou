@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Autumn Memories — A Little World for You</title>
+  <meta name="description" content="A cinematic autumn love letter: falling leaves, a handwritten note, a music player, and memories kept like pressed flowers.">
+  <meta name="theme-color" content="#1c100a">
+  <meta name="color-scheme" content="dark light">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/playfair-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/caveat-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Icon sprite (no external requests) -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M8.2 5.2v13.6c0 .9 1 1.4 1.7.9l10.1-6.8c.7-.4.7-1.4 0-1.8L9.9 4.3c-.7-.5-1.7 0-1.7.9Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24">
+      <rect x="6.6" y="4.8" width="3.6" height="14.4" rx="1.4" fill="currentColor"/>
+      <rect x="13.8" y="4.8" width="3.6" height="14.4" rx="1.4" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24">
+      <rect x="4.6" y="5" width="2.2" height="14" rx="1.1" fill="currentColor"/>
+      <path d="M19.4 6.2v11.6c0 .8-.9 1.3-1.6.8l-8-5.8c-.6-.4-.6-1.2 0-1.6l8-5.8c.7-.5 1.6 0 1.6.8Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-next" viewBox="0 0 24 24">
+      <path d="M4.6 6.2v11.6c0 .8.9 1.3 1.6.8l8-5.8c.6-.4.6-1.2 0-1.6l-8-5.8c-.7-.5-1.6 0-1.6.8Z" fill="currentColor"/>
+      <rect x="17.2" y="5" width="2.2" height="14" rx="1.1" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24">
+      <path d="M4 9.3h3.4L12 5.8c.6-.4 1.4 0 1.4.7v11c0 .7-.8 1.1-1.4.7L7.4 14.7H4c-.6 0-1-.4-1-1v-3.4c0-.6.4-1 1-1Z" fill="currentColor"/>
+      <path d="M16.2 9.2a4 4 0 0 1 0 5.6M18.8 6.7a7.4 7.4 0 0 1 0 10.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-muted" viewBox="0 0 24 24">
+      <path d="M4 9.3h3.4L12 5.8c.6-.4 1.4 0 1.4.7v11c0 .7-.8 1.1-1.4.7L7.4 14.7H4c-.6 0-1-.4-1-1v-3.4c0-.6.4-1 1-1Z" fill="currentColor"/>
+      <path d="m15.8 9.6 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24">
+      <path d="M14.5 5 8 12l6.5 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24">
+      <path d="m9.5 5 6.5 7-6.5 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24">
+      <path d="M20.3 3.7C12.4 3.2 6.2 6.8 4.1 13c-1 3.1-.3 6 1.8 7.2 3.6 1.9 8.6.4 11.6-3.4 2.4-3 3.2-7.6 2.8-13.1Z" fill="currentColor"/>
+      <path d="M4.6 20.4c2.5-5 6.3-8.7 11.2-11.2" fill="none" stroke="#2a170d" stroke-width="1.1" stroke-linecap="round" opacity=".55"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24">
+      <path d="M12 20.4S3.4 15.1 3.4 8.9c0-3.3 2.5-5.5 5.4-5.5 1.6 0 2.7.8 3.2 1.9.5-1.1 1.6-1.9 3.2-1.9 2.9 0 5.4 2.2 5.4 5.5 0 6.2-8.6 11.5-8.6 11.5Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24">
+      <path d="M12 5v13m0 0 5-5m-5 5-5-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <div class="intro-veil" aria-hidden="true"></div>
+  <div class="enter-veil" id="enterVeil" aria-hidden="true"></div>
+  <div class="leaf-field" id="leafField" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a class="brand" href="#welcome" aria-label="Autumn Memories — back to the beginning">
+        <svg class="brand__leaf" aria-hidden="true"><use href="#i-leaf"/></svg>
+        <span>Autumn Memories</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Chapters">
+        <a href="#welcome" data-nav="welcome">Welcome</a>
+        <a href="#letter" data-nav="letter">The Letter</a>
+        <a href="#music" data-nav="music">Our Songs</a>
+        <a href="#gallery" data-nav="gallery">Memories</a>
+        <a href="#finale" data-nav="finale">Always</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="musicToggle" type="button" aria-label="Play music" title="Play music">
+          <svg class="icon icon-play" aria-hidden="true"><use href="#i-play"/></svg>
+          <svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+        </button>
+        <button class="icon-btn" id="masterMute" type="button" aria-label="Mute all sound" aria-pressed="false" title="Mute all sound">
+          <svg class="icon icon-sound" aria-hidden="true"><use href="#i-volume"/></svg>
+          <svg class="icon icon-muted" aria-hidden="true"><use href="#i-muted"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobileMenu" aria-label="Chapters (mobile)" hidden>
+      <a href="#welcome">Welcome</a>
+      <a href="#letter">The Letter</a>
+      <a href="#music">Our Songs</a>
+      <a href="#gallery">Memories</a>
+      <a href="#finale">Always</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ============ 1. WELCOME ============ -->
+    <section class="hero" id="welcome" aria-labelledby="heroTitle">
+      <div class="hero__media">
+        <picture>
+          <source media="(max-width: 700px)" srcset="assets/images/BG.gif" type="image/gif">
+          <img src="assets/images/BG.gif" alt="" width="1400" height="933" fetchpriority="high" decoding="sync">
+        </picture>
+      </div>
+      <div class="hero__veil" aria-hidden="true"></div>
+      <div class="motes" aria-hidden="true">
+        <span class="mote"></span>
+        <span class="mote"></span>
+        <span class="mote"></span>
+        <span class="mote"></span>
+        <span class="mote"></span>
+      </div>
+
+      <div class="hero__content">
+        <p class="eyebrow eyebrow--hero">Autumn Memories</p>
+        <h1 class="hero__title" id="heroTitle">
+          <span class="hero__title-line">A Little World</span>
+          <span class="script hero__title-script">for You</span>
+        </h1>
+        <p class="hero__subtitle">Somewhere between the falling leaves and the golden sunset...</p>
+        <a class="btn btn--hero" id="enterBtn" href="#letter">Only allow an angel <span aria-hidden="true">🍂</span></a>
+        <p class="hero__hint">made for you, with both hands</p>
+      </div>
+
+      <a class="hero__scroll" href="#letter" aria-label="Scroll to the letter">
+        <span class="hero__scroll-line" aria-hidden="true"></span>
+      </a>
+    </section>
+
+    <!-- ============ 2. LOVE LETTER ============ -->
+    <section class="section letter" id="letter" aria-labelledby="letterTitle">
+      <span class="float-leaf float-leaf--a" aria-hidden="true"></span>
+      <span class="float-leaf float-leaf--b" aria-hidden="true"></span>
+      <span class="float-leaf float-leaf--c" aria-hidden="true"></span>
+
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Chapter One</p>
+          <h2 class="section-title" id="letterTitle">A Letter I Never Sent</h2>
+          <p class="section-lede">Some words are too soft to say out loud. So I pressed them into paper.</p>
+        </header>
+
+        <div class="letter-stage" data-reveal>
+          <button class="envelope" id="envelopeBtn" type="button" aria-expanded="false" aria-controls="letterPanel">
+            <span class="envelope__hint">A letter for you</span>
+            <span class="envelope__front" aria-hidden="true"></span>
+            <span class="envelope__flap" aria-hidden="true"></span>
+            <span class="envelope__seal" aria-hidden="true">
+              <svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>
+            </span>
+            <span class="envelope__cta">Tap to open</span>
+          </button>
+
+          <div class="letter-panel" id="letterPanel" inert>
+            <article class="parchment" aria-label="A letter for you">
+              <p class="parchment__kicker">From my heart to yours</p>
+              <h3 class="parchment__heading letter-greeting" id="letterHeading" tabindex="-1"></h3>
+
+              <div class="letter-body" aria-hidden="true">
+                <div class="letter-paragraphs" data-type-segments="paragraphs"></div>
+                <p class="letter-signature" data-type-segment="signature"></p>
+                <p class="letter-ps" data-type-segment="ps"></p>
+              </div>
+
+              <div class="letter-actions">
+                <button class="text-btn" id="skipTyping" type="button">Show the whole letter</button>
+                <button class="text-btn" id="replayTyping" type="button" hidden>Read it again</button>
+              </div>
+
+              <div class="sr-only" id="letterScreenReaderText"></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. MUSIC ============ -->
+    <section class="section music" id="music" aria-labelledby="musicTitle">
+      <div class="container">
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Chapter Two</p>
+          <h2 class="section-title" id="musicTitle">For you </h2>
+          <p class="section-lede">Songs for slow golden evenings. Press play, and let the room turn amber.</p>
+        </header>
+
+        <div class="player" id="player" data-reveal>
+          <div class="player__visual">
+            <div class="vinyl-wrap">
+              <div class="vinyl" id="vinyl">
+                <div class="vinyl__art">
+                  <img id="coverArt" src="assets/images/album-art.webp" alt="Autumn album artwork" width="560" height="560" loading="lazy" decoding="async">
+                </div>
+                <span class="vinyl__hole" aria-hidden="true"></span>
+              </div>
+              <span class="tonearm" aria-hidden="true"></span>
+            </div>
+            <p class="player__album">Letters from October &middot; EP</p>
+          </div>
+
+          <div class="player__body">
+            <p class="player__now"><span>Now playing</span><span class="bars" aria-hidden="true"><span></span><span></span><span></span></span></p>
+            <h3 class="player__title" id="trackTitle">Golden Hour</h3>
+            <p class="player__artist" id="trackArtist">Amber Skies</p>
+
+            <div class="seek" id="seekWrap">
+              <span class="time" id="currentTime">0:00</span>
+              <div class="seek__control">
+                <div class="seek__track" aria-hidden="true">
+                  <span class="seek__fill" id="seekFill"></span>
+                  <span class="seek__thumb" id="seekThumb"></span>
+                </div>
+                <input type="range" class="seek__input" id="seek" min="0" max="1000" step="1" value="0" aria-label="Song progress">
+              </div>
+              <span class="time" id="duration">1:36</span>
+            </div>
+
+            <div class="player__controls">
+              <button class="icon-btn icon-btn--control" id="prevBtn" type="button" aria-label="Previous song">
+                <svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg>
+              </button>
+              <button class="play-btn" id="playBtn" type="button" aria-label="Play">
+                <svg class="icon icon-play" aria-hidden="true"><use href="#i-play"/></svg>
+                <svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+              </button>
+              <button class="icon-btn icon-btn--control" id="nextBtn" type="button" aria-label="Next song">
+                <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg>
+              </button>
+
+              <div class="volume">
+                <button class="icon-btn volume__btn" id="muteBtn" type="button" aria-label="Mute all sound" aria-pressed="false">
+                  <svg class="icon icon-sound" aria-hidden="true"><use href="#i-volume"/></svg>
+                  <svg class="icon icon-muted" aria-hidden="true"><use href="#i-muted"/></svg>
+                </button>
+                <label class="range-wrap" for="volume">
+                  <span class="sr-only">Music volume</span>
+                  <input class="range" id="volume" type="range" min="0" max="100" value="70" step="1">
+                </label>
+              </div>
+            </div>
+
+            <p class="player__status" id="playerStatus" role="status" aria-live="polite"></p>
+
+            <div class="playlist-block">
+              <div class="playlist-head">
+                <h4>Playlist</h4>
+                <span id="playlistCount">3 original pieces</span>
+              </div>
+              <ol class="playlist" id="playlist"></ol>
+            </div>
+
+            <div class="ambience">
+              <div class="ambience__row">
+                <div class="ambience__text">
+                  <span class="ambience__title">
+                    <svg class="icon ambience__leaf" aria-hidden="true"><use href="#i-leaf"/></svg>
+                    Leaf rustle
+                  </span>
+                  <span class="ambience__sub">A quiet forest, wherever you are</span>
+                </div>
+                <button class="switch" id="ambienceToggle" type="button" role="switch" aria-checked="false" aria-label="Leaf rustle ambience">
+                  <span class="switch__knob"></span>
+                </button>
+              </div>
+              <label class="range-wrap ambience__range" for="ambienceVolume">
+                <span class="range-wrap__label">Ambience volume</span>
+                <input class="range" id="ambienceVolume" type="range" min="0" max="100" value="35" step="1">
+              </label>
+            </div>
+
+            <p class="player__note">Add your own songs in <code>js/config.js</code> &rarr; <code>AUTUMN.music.tracks</code>. Missing files fail gracefully.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. GALLERY ============ -->
+    <section class="section gallery" id="gallery" aria-labelledby="galleryTitle">
+      <div class="container">
+        <header class="section-head section-head--ink" data-reveal>
+          <p class="eyebrow">Chapter Three</p>
+          <h2 class="section-title" id="galleryTitle">Memories, Gently Kept</h2>
+          <p class="section-lede">Little squares of time. Tap one to hold it a while longer.</p>
+        </header>
+
+        <div class="gallery-grid" id="galleryGrid" data-reveal></div>
+        <noscript><p class="gallery-noscript">Please enable JavaScript to see the memory gallery.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ============ 5. FINALE ============ -->
+    <section class="section finale" id="finale" aria-labelledby="finaleTitle">
+      <div class="finale__media">
+        <picture>
+          <source media="(max-width: 700px)" srcset="assets/images/finale-mobile.webp" type="image/webp">
+          <img src="assets/images/finale-desktop.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <div class="finale__veil" aria-hidden="true"></div>
+
+      <div class="finale__content" data-reveal>
+        <p class="eyebrow">The Last Leaf</p>
+
+        <div class="heart-wrap" aria-hidden="true">
+          <span class="heart-glow"></span>
+          <svg class="heart" viewBox="0 0 100 92" role="presentation">
+            <defs>
+              <linearGradient id="heartGradient" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffb26b"/>
+                <stop offset=".5" stop-color="#e86b32"/>
+                <stop offset="1" stop-color="#b93a24"/>
+              </linearGradient>
+            </defs>
+            <path d="M50 87.5C21.6 67.7 5 48.4 5 29.6 5 14.4 16.1 4 29.2 4 38.1 4 46.1 9.1 50 17c3.9-7.9 11.9-13 20.8-13C83.9 4 95 14.4 95 29.6c0 18.8-16.6 38.1-45 57.9Z" fill="url(#heartGradient)"/>
+            <path d="M23 17c4.4-4.6 10.3-5.4 15.4-2.8" fill="none" stroke="rgba(255,240,214,.55)" stroke-width="3.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <h2 class="finale__title" id="finaleTitle">You are my favorite season.</h2>
+        <p class="finale__message" id="finaleMessage"></p>
+        <p class="finale__signature" id="finaleSignature"></p>
+        <button class="btn btn--ghost" id="restartBtn" type="button">Walk through it again</button>
+      </div>
+
+      <footer class="site-footer">
+        <span class="site-footer__line" aria-hidden="true"></span>
+        <p>Autumn Memories &middot; <span id="footerNote">for you, always</span></p>
+        <svg class="site-footer__heart" aria-hidden="true"><use href="#i-heart"/></svg>
+      </footer>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxCaption">
+    <div class="lightbox__inner">
+      <button class="lightbox__close icon-btn" id="lightboxClose" type="button" aria-label="Close photo">
+        <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+      <div class="lightbox__viewport">
+        <button class="lightbox__nav lightbox__nav--prev icon-btn" id="lightboxPrev" type="button" aria-label="Previous photo">
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron-left"/></svg>
+        </button>
+        <img class="lightbox__img" id="lightboxImg" alt="">
+        <button class="lightbox__nav lightbox__nav--next icon-btn" id="lightboxNext" type="button" aria-label="Next photo">
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+        </button>
+      </div>
+      <p class="lightbox__caption" id="lightboxCaption"></p>
+      <p class="lightbox__count" id="lightboxCount"></p>
+    </div>
+  </dialog>
+
+  <script src="js/config.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/player.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
